@@ -1,0 +1,12 @@
+# Virtual environment
+.vmeter/
+
+# Raspberry Pi / System files
+.lgd-nfy0
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytorch model
+.ptraspberry-pi-i2c-sen5x/
