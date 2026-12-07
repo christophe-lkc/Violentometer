@@ -1,17 +1,27 @@
+# === Violentometer install (on Raspberry Pi) ===
+
+# 1. System packages
 sudo apt update
-sudo apt install python3-venv python3-pip python3-dev
+sudo apt install -y python3-venv python3-pip python3-dev git libportaudio2 i2c-tools
 
+# 2. Enable I2C (needed for the SEN55 sensor)
+#    sudo raspi-config  ->  Interface Options -> I2C -> Enable, then reboot
+
+# 3. Virtual environment
 python3 -m venv .vmeter
-
 source .vmeter/bin/activate
 
-pip install numpy matplotlib
+# 4. Python dependencies (replaces all the individual pip install lines)
+pip install --upgrade pip
+pip install -r requirements.txt
 
-pip install bleak
-pip install ultralytics opencv-python
+# 5. simplejpeg must be rebuilt from source on the Pi
 pip install --force-reinstall --no-binary :all: simplejpeg
 
+# 6. Sensirion SEN5x driver (ignored by this repo's .gitignore, so clone it here)
+git clone https://github.com/Sensirion/raspberry-pi-i2c-sen5x.git
+pip install -e ./raspberry-pi-i2c-sen5x
 
-sudo apt install libportaudio2
-pip install sounddevice
-
+# 7. Check the sensor is visible on the I2C bus (SEN55 is usually at 0x69)
+i2cdetect -y 1
+EOF
